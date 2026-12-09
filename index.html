@@ -178,14 +178,36 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 .choose-divider .spin-shape{position:absolute;left:50%;top:50%;width:46px;transform:translate(-50%,-50%);color:var(--amber);background:#fff;padding:4px}
 
 .slider-wrapper{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;margin-top:150px;align-items:center}
-.vloop{height:640px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.vloop-track{display:flex;flex-direction:column;gap:24px;animation:vmarquee 24s linear infinite}
-.vloop:hover .vloop-track{animation-play-state:paused}
-@keyframes vmarquee{to{transform:translateY(calc(-50% - 12px))}}
-.slide-box{border-radius:var(--r);background:var(--lavender);padding:40px 40px 70px;display:flex;gap:26px;align-items:flex-start}
-.slide-box.s1{background:var(--green)}.slide-box.s3{background:var(--peach)}
-.slide-icon{flex:none;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--purple);font:800 26px/1 var(--head)}
-.slide-box .text-h4{font-size:28px;margin-bottom:12px}
+.slider-wrapper{align-items:start}
+.slider-left{position:sticky;top:80px}
+.step-progress{display:flex;align-items:center;gap:14px;margin-top:34px;font:600 15px/1 var(--body);color:var(--text)}
+.step-progress b{font:700 40px/1 var(--head);color:var(--purple);min-width:1ch;display:inline-block}
+.step-progress .bar{flex:1;max-width:220px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.step-progress .bar i{display:block;height:100%;width:100%;background:var(--purple);transform-origin:left;transform:scaleX(0)}
+.steps{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:46px}
+.steps-line{position:absolute;left:21px;top:34px;bottom:34px;width:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.steps-line i{position:absolute;inset:0;background:var(--purple);transform-origin:top;transform:scaleY(0)}
+.step{position:relative;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);transition:background-color 400ms ease,border-color 400ms ease,box-shadow 400ms ease}
+.step.s1.is-active{background:var(--green)}.step.s2.is-active{background:var(--lavender)}.step.s3.is-active{background:var(--peach)}
+.step.is-active{border-color:transparent;box-shadow:0 24px 50px -30px rgba(61,47,107,.45)}
+.step-node{position:absolute;left:-46px;top:26px;width:45px;height:45px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font:800 18px/1 var(--head);color:var(--text);transition:background-color 350ms ease,border-color 350ms ease,color 350ms ease,transform 350ms var(--ease-out)}
+.step.is-active .step-node{background:var(--purple);border-color:var(--purple);color:#fff;transform:scale(1.08)}
+.step-head{width:100%;display:flex;align-items:center;gap:18px;padding:26px 28px;background:none;border:0;cursor:pointer;text-align:left;color:var(--black);font:inherit;-webkit-tap-highlight-color:transparent}
+.step-head:active{transform:scale(.99)}
+.step-kicker{display:block;font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.step-title{display:block;font:600 26px/1.2 var(--head);letter-spacing:-.015em}
+.step-icon{flex:none;margin-left:auto;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--black);transition:transform 400ms var(--ease-out),background-color 300ms ease,color 300ms ease}
+.step-icon svg{width:16px;height:16px}
+.step.open .step-icon{transform:rotate(45deg);background:var(--purple);color:#fff}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 450ms var(--ease-out)}
+.step.open .step-body{grid-template-rows:1fr}
+.step-body>div{overflow:hidden}
+.step-inner{padding:0 28px 28px;opacity:0;transform:translateY(-6px);transition:opacity 300ms ease,transform 450ms var(--ease-out)}
+.step.open .step-inner{opacity:1;transform:none;transition-delay:80ms}
+.step-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.step-chips span{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:30px;background:rgba(255,255,255,.75);font:600 13.5px/1 var(--body)}
+.step-chips svg{width:14px;height:14px;color:var(--purple)}
+@media (hover:hover) and (pointer:fine){.step:not(.open) .step-head:hover .step-icon{background:var(--yellow)}}
 
 /* ---------- video / presentation ---------- */
 .video-section{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--bg)}
@@ -370,6 +392,7 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
   .count:nth-child(-n+2){border-top:0}
   .why,.slider-wrapper,.feature-flex{grid-template-columns:1fr;gap:50px}
   .slider-wrapper{margin-top:100px}
+  .slider-left{position:static}
   .feature-left{position:static}
   .program-card{grid-template-columns:1fr;padding:30px;min-height:0}
   .pc-content{padding:0}
@@ -401,8 +424,13 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
   .about-card.c2{min-height:320px}
   .choose-cards{grid-template-columns:1fr}
   .choose-divider{width:100%;height:1px}
-  .vloop{height:520px}
-  .slide-box{flex-direction:column;padding:30px}
+  .steps{padding-left:40px}
+  .steps-line{left:17px}
+  .step-node{left:-40px;width:37px;height:37px;font-size:15px;top:24px}
+  .step-head{padding:22px 20px;gap:12px}
+  .step-title{font-size:21px}
+  .step-inner{padding:0 20px 22px}
+  .step-progress b{font-size:32px}
   .pc-content .text-h5{font-size:26px}
   .t-content .quote{font-size:18px}
   .play-btn{width:120px;height:120px}
@@ -593,21 +621,44 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
     </div>
 
     <div class="slider-wrapper">
-      <div>
+      <div class="slider-left">
         <div class="tag rv"><svg><use href="#sparkle"/></svg>Dinámica</div>
         <div class="title-wrap rv"><h2 class="sub-title ttl">Así es una semana de <span class="mark">formación<svg viewBox="0 0 300 110" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M152 8C82 4 14 22 9 55c-5 33 64 50 140 49 74-1 143-20 142-52C290 22 226 6 150 9 112 10 70 16 44 26"/></svg></span></h2></div>
         <p class="body-text rv">Combinamos teoría, práctica y cultura para que entienda cómo se organiza la educación finlandesa y vuelva a su centro con ideas aplicables y nuevos contactos.</p>
+        <div class="step-progress rv" aria-hidden="true"><span>Paso <b class="sp-num">1</b> de 3</span><span class="bar"><i></i></span></div>
       </div>
-      <div class="vloop rv">
-        <div class="vloop-track">
-          <!-- duplicated set for seamless loop -->
-          <div class="slide-box s1"><div class="slide-icon">1</div><div><div class="text-h4">Teoría en clase</div><p class="body-text">Sesiones en español para comprender la estructura, la organización y las claves de éxito del sistema educativo finlandés.</p></div></div>
-          <div class="slide-box s2"><div class="slide-icon">2</div><div><div class="text-h4">Visitas a centros</div><p class="body-text">Visitamos centros educativos en funcionamiento. Las explicaciones de los especialistas se traducen al español.</p></div></div>
-          <div class="slide-box s3"><div class="slide-icon">3</div><div><div class="text-h4">Programa cultural</div><p class="body-text">Actividades culturales y recreativas, como rutas de senderismo, para vivir Finlandia más allá del aula.</p></div></div>
-          <div class="slide-box s1" aria-hidden="true"><div class="slide-icon">1</div><div><div class="text-h4">Teoría en clase</div><p class="body-text">Sesiones en español para comprender la estructura, la organización y las claves de éxito del sistema educativo finlandés.</p></div></div>
-          <div class="slide-box s2" aria-hidden="true"><div class="slide-icon">2</div><div><div class="text-h4">Visitas a centros</div><p class="body-text">Visitamos centros educativos en funcionamiento. Las explicaciones de los especialistas se traducen al español.</p></div></div>
-          <div class="slide-box s3" aria-hidden="true"><div class="slide-icon">3</div><div><div class="text-h4">Programa cultural</div><p class="body-text">Actividades culturales y recreativas, como rutas de senderismo, para vivir Finlandia más allá del aula.</p></div></div>
-        </div>
+      <div class="steps">
+        <div class="steps-line" aria-hidden="true"><i></i></div>
+        <article class="step s1 open" data-step="1">
+          <span class="step-node" aria-hidden="true">1</span>
+          <button class="step-head" aria-expanded="true" aria-controls="step-b1">
+            <span><span class="step-kicker">Paso 1</span><span class="step-title">Teoría en clase</span></span><span class="step-icon"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="step-body" id="step-b1"><div><div class="step-inner">
+            <p class="body-text">Sesiones en español para comprender la estructura, la organización y las claves del éxito del sistema educativo finlandés antes de verlo en directo.</p>
+            <div class="step-chips"><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clases en español</span><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Organización del sistema</span><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Claves de su éxito</span></div>
+          </div></div></div>
+        </article>
+        <article class="step s2" data-step="2">
+          <span class="step-node" aria-hidden="true">2</span>
+          <button class="step-head" aria-expanded="false" aria-controls="step-b2">
+            <span><span class="step-kicker">Paso 2</span><span class="step-title">Visitas a centros educativos</span></span><span class="step-icon"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="step-body" id="step-b2"><div><div class="step-inner">
+            <p class="body-text">Visitamos centros finlandeses en pleno funcionamiento. Las explicaciones de los especialistas de cada centro se traducen al español.</p>
+            <div class="step-chips"><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Centros en funcionamiento</span><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Traducción al español</span><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Transporte a las visitas</span></div>
+          </div></div></div>
+        </article>
+        <article class="step s3" data-step="3">
+          <span class="step-node" aria-hidden="true">3</span>
+          <button class="step-head" aria-expanded="false" aria-controls="step-b3">
+            <span><span class="step-kicker">Paso 3</span><span class="step-title">Programa cultural y recreativo</span></span><span class="step-icon"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="step-body" id="step-b3"><div><div class="step-inner">
+            <p class="body-text">Actividades culturales y recreativas, como rutas de senderismo, para conocer Finlandia más allá del aula y compartir la experiencia con el grupo.</p>
+            <div class="step-chips"><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rutas de senderismo</span><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cultura finlandesa</span><span><svg viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Convivencia educativa</span></div>
+          </div></div></div>
+        </article>
       </div>
     </div>
   </div>
@@ -1049,6 +1100,41 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
     addEventListener('resize',()=>{target=-idx*W();x=target;track.style.transform=`translate3d(${x}px,0,0)`});
     let timer; function reset(){clearInterval(timer);timer=setInterval(()=>{if(!dragging&&!document.hidden)go(idx+1)},7000)}
     reset();
+  })();
+
+  /* ---------- Dinámica: ordered steps, scroll progress + accordion ---------- */
+  (function(){
+    const wrap=$('.steps'); if(!wrap) return;
+    const steps=$$('.step',wrap), fill=$('.steps-line i'), num=$('.sp-num'), bar=$('.step-progress .bar i');
+    steps.forEach(st=>{
+      const btn=$('.step-head',st);
+      btn.addEventListener('click',()=>{
+        const open=!st.classList.contains('open');
+        steps.forEach(o=>{o.classList.remove('open');$('.step-head',o).setAttribute('aria-expanded','false')});
+        if(open){st.classList.add('open');btn.setAttribute('aria-expanded','true')}
+        requestAnimationFrame(update);
+      });
+    });
+    let last=-1, ticking=false;
+    function update(){
+      ticking=false;
+      const r=wrap.getBoundingClientRect(), vh=innerHeight, mark=vh*0.6;
+      const p=Math.min(1,Math.max(0,(mark-r.top)/r.height));
+      fill.style.transform=`scaleY(${p})`;
+      let active=0;
+      steps.forEach((st,i)=>{const n=$('.step-node',st).getBoundingClientRect(); if(n.top+n.height/2<mark) active=i+1});
+      steps.forEach((st,i)=>st.classList.toggle('is-active',i<active));
+      const shown=Math.max(1,active);
+      if(bar) bar.style.transform=`scaleX(${active/steps.length})`;
+      if(shown!==last){ last=shown; if(num){num.textContent=shown;
+        if(!reduce && num.animate) num.animate([{transform:'translateY(40%)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.23,1,.32,1)'});}
+        // auto-open the step reached by scrolling, only if user hasn't opened another one below it
+        const target=steps[shown-1]; const openIdx=steps.findIndex(s=>s.classList.contains('open'));
+        if(active>0 && openIdx<shown-1){ steps.forEach(o=>{o.classList.remove('open');$('.step-head',o).setAttribute('aria-expanded','false')}); target.classList.add('open'); $('.step-head',target).setAttribute('aria-expanded','true'); }
+      }
+    }
+    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    addEventListener('resize',update); update();
   })();
 
   /* ---------- CTA form ---------- */
