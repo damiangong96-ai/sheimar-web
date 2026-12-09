@@ -78,8 +78,8 @@ p{margin:0}
 .navbar{position:absolute;inset:0 0 auto;z-index:50;padding:13px 0;background:rgba(0,0,0,.1);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-bottom:1px solid rgba(255,255,255,.12)}
 .nav-flex{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff}
-.brand-logo{height:46px;width:auto}
-.footer .brand-logo{height:64px}
+.brand-logo{height:58px;width:auto;filter:brightness(0) invert(1)}
+.footer .brand-logo{height:84px}
 .brand .brand-sub{margin-top:0;padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
 .brand-mark{width:42px;height:42px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;color:var(--purple)}
 .brand-mark svg{width:24px;height:24px}
@@ -316,11 +316,12 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 /* ---------- partners ---------- */
 .partners{padding:0 0 var(--sec)}
 .partners-head{display:flex;justify-content:center;margin-bottom:30px}
-.partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.partner-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.partner-grid .partner{flex:0 1 calc(25% - 12px)}
 .partner{height:130px;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:22px 30px;transition:border-color 250ms ease,transform 250ms var(--ease-out)}
 .partner img{max-height:80px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter 300ms ease,opacity 300ms ease}
 @media (hover:hover){.partner:hover{border-color:var(--purple)}.partner:hover img{filter:none;opacity:1}}
-@media (max-width:640px){.partner-grid{grid-template-columns:1fr 1fr}.partner{height:100px;padding:16px}}
+@media (max-width:640px){.partner-grid .partner{flex-basis:calc(50% - 8px)}.partner{height:100px;padding:16px}}
 
 /* ---------- CTA ---------- */
 .cta-box{position:relative;border-radius:var(--r);background:var(--peach);padding:104px 15px;text-align:center;overflow:hidden}
@@ -413,7 +414,7 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
   .hero-content-wrap{padding-bottom:120px}
   .hero .spin-shape{display:none}
   .brand-sub{display:none!important}
-  .brand-logo{height:38px}
+  .brand-logo{height:46px}
   .sub-title{font-size:34px}
   .about-text{font-size:26px}
   .text-h3{font-size:34px}
@@ -475,8 +476,7 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 <header class="navbar">
   <div class="container nav-flex">
     <a href="#inicio" class="brand" aria-label="Sheimar, inicio">
-      <img class="brand-logo" src="https://static.wixstatic.com/media/346c2e_332f529f438046dfb14a42ffe470f0b9~mv2.png" alt="Sheimar" width="161" height="57">
-      <span class="brand-sub">Agencia de viajes<br>especializada en educación</span>
+      <img class="brand-logo" src="https://static.wixstatic.com/media/346c2e_58812de08475460099dd0d048a0bca60~mv2.png" alt="Sistema Educativo Finlandés" width="243" height="131">
     </a>
     <nav class="nav-menu" aria-label="Principal">
       <a href="#inicio" class="nav-link current">Inicio</a>
@@ -871,7 +871,7 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 <section class="partners" aria-label="Colaboran">
   <div class="container">
     <div class="partners-head rv"><div class="tag"><svg><use href="#sparkle"/></svg>Colaboran</div></div>
-    <div class="partner-grid"><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_54272d986d2b45c99e7265f415c0354c~mv2.jpg" alt="Erasmus+" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_b55a36e47c94415990a3dbfa91852c5a~mv2.png" alt="Erasmus+, enriqueciendo vidas, abriendo mentes" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_ad9d19071bff417fadad475ceb15d367~mv2.jpg" alt="El CSIC en la Escuela" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_5a921b8fe7a24c3b90c4f5ffb187d8f2~mv2.png" alt="Entidad colaboradora" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_8f0450cc7bdc47d3abd7db0dbfa3d87c~mv2.png" alt="Entidad colaboradora" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_e98a160cf7654262b29dee11b6febda1~mv2.png" alt="Opp-Sion formación" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_b843ec2dbaba49678b5a303fdd8a5b3b~mv2.jpeg" alt="EduMot CPH" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_58812de08475460099dd0d048a0bca60~mv2.png" alt="Sistema educativo finlandés" loading="lazy" onerror="this.parentNode.remove()"></div></div>
+    <div class="partner-grid"><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_54272d986d2b45c99e7265f415c0354c~mv2.jpg" alt="Erasmus+" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_b55a36e47c94415990a3dbfa91852c5a~mv2.png" alt="Erasmus+, enriqueciendo vidas, abriendo mentes" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_ad9d19071bff417fadad475ceb15d367~mv2.jpg" alt="El CSIC en la Escuela" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_5a921b8fe7a24c3b90c4f5ffb187d8f2~mv2.png" alt="Entidad colaboradora" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_8f0450cc7bdc47d3abd7db0dbfa3d87c~mv2.png" alt="Entidad colaboradora" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_e98a160cf7654262b29dee11b6febda1~mv2.png" alt="Opp-Sion formación" loading="lazy" onerror="this.parentNode.remove()"></div><div class="partner rv"><img src="https://static.wixstatic.com/media/346c2e_b843ec2dbaba49678b5a303fdd8a5b3b~mv2.jpeg" alt="EduMot CPH" loading="lazy" onerror="this.parentNode.remove()"></div></div>
   </div>
 </section>
 
@@ -940,7 +940,7 @@ body.menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
   <div class="container">
     <div class="footer-top">
       <div>
-        <a href="#inicio" class="brand"><img class="brand-logo" src="https://static.wixstatic.com/media/346c2e_332f529f438046dfb14a42ffe470f0b9~mv2.png" alt="Sheimar" width="161" height="57" loading="lazy"><span class="brand-sub">Eventos educativos<br>en Finlandia</span></a>
+        <a href="#inicio" class="brand"><img class="brand-logo" src="https://static.wixstatic.com/media/346c2e_58812de08475460099dd0d048a0bca60~mv2.png" alt="Sistema Educativo Finlandés" width="243" height="131" loading="lazy"><span class="brand-sub">Un proyecto de Sheimar<br>Agencia de viajes especializada en educación</span></a>
         <p class="body-text white footer-para">Agencia de viajes especializada en educación. Organizamos formaciones en español en Finlandia para docentes y profesionales de la educación.</p>
         <div class="contact-list">
           <a href="mailto:info@sistemaeducativofinlandes.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>info@sistemaeducativofinlandes.com</a>
